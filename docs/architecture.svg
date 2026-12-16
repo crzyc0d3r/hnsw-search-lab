@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="768" viewBox="0 0 960 768" role="img" aria-labelledby="title description">
+  <title id="title">A filtered graph search and an exact scan use identical queries and eligible labels to compare recall and cost.</title>
+  <desc id="description">Use the same queries and live label filters for two searches. One descends the graph and tracks candidates at layer zero. The other scans every eligible vector to establish the exact neighbors. Compare recall, work and traversal traces in the CLI or browser.</desc>
+  <defs>
+    <style>
+      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
+      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
+      .neutral {color:var(--line)} .ink {color:var(--end)}
+      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
+      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .return {stroke-dasharray:7 7}
+      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
+      .well {fill:currentColor;fill-opacity:.1}
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
+      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
+      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
+      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
+      @media (prefers-color-scheme:dark) {
+        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
+        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
+      }
+    </style>
+    <g id="graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="tree" class="glyph"><path d="M24 14v10H7v9m17-9h17v9m-17-9v9"/><rect x="17" y="3" width="14" height="11" rx="3"/><rect x="2" y="33" width="10" height="10" rx="3"/><rect x="19" y="33" width="10" height="10" rx="3"/><rect x="36" y="33" width="10" height="10" rx="3"/></g>
+    <g id="search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+  </defs>
+  <rect class="page outline" x="1" y="1" width="958" height="766" rx="24"/>
+  <g class="neutral"><path d="M480 95V129" class="line"/><path d="M474 125h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M480 207V216q0 10 -10 10H278q-10 0 -10 10V241" class="line"/><path d="M262 237h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M480 207V216q0 10 10 10H682q10 0 10 10V241" class="line"/><path d="M686 237h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M268 363V397" class="line"/><path d="M262 393h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M692 363V397" class="line"/><path d="M686 393h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M268 519V528q0 10 10 10H470q10 0 10 10V553" class="line"/><path d="M474 549h12l-6 10Z" fill="currentColor"/></g>
+  <g class="blue"><path d="M692 519V528q0 10 -10 10H490q-10 0 -10 10V553" class="line"/><path d="M474 549h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 631V665" class="line"/><path d="M474 661h12l-6 10Z" fill="currentColor"/></g>
+  <g class="ink"><rect class="box" x="162" y="26" width="636" height="68" rx="34"/><circle class="well" cx="208" cy="60" r="27"/><use xlink:href="#graph" transform="translate(191 43) scale(0.71)"/><text x="511" y="68" class="main" font-size="24.9" >Insert seeded vectors into the layered graph</text></g>
+  <g class="green"><rect class="box" x="128" y="138" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="172" r="27"/><use xlink:href="#split" transform="translate(157 155) scale(0.71)"/><text x="511" y="180" class="title" font-size="23" >Prepare identical queries and live label filters</text></g>
+  <g class="green"><rect class="box" x="72" y="250" width="392" height="112" rx="16"/><circle class="well" cx="118" cy="306" r="27"/><use xlink:href="#tree" transform="translate(101 289) scale(0.71)"/><text x="299" y="290" class="title" font-size="23" >Graph search</text><text x="299" y="316" class="body" font-size="19" >Descend greedily through</text><text x="299" y="340" class="body" font-size="19" >the upper layers.</text></g>
+  <g class="blue"><rect class="box" x="496" y="250" width="392" height="112" rx="16"/><circle class="well" cx="542" cy="306" r="27"/><use xlink:href="#search" transform="translate(525 289) scale(0.71)"/><text x="723" y="290" class="title" font-size="23" >Exact baseline</text><text x="723" y="316" class="body" font-size="19" >Scan all eligible vectors for</text><text x="723" y="340" class="body" font-size="19" >the same query.</text></g>
+  <g class="green"><rect class="box" x="72" y="406" width="392" height="112" rx="16"/><circle class="well" cx="118" cy="462" r="27"/><use xlink:href="#rank" transform="translate(101 445) scale(0.71)"/><text x="299" y="446" class="title" font-size="23" >Layer 0 candidate heap</text><text x="299" y="472" class="body" font-size="19" >Track eligible neighbors and</text><text x="299" y="496" class="body" font-size="19" >record the traversal.</text></g>
+  <g class="blue"><rect class="box" x="496" y="406" width="392" height="112" rx="16"/><circle class="well" cx="542" cy="462" r="27"/><use xlink:href="#list" transform="translate(525 445) scale(0.71)"/><text x="723" y="446" class="title" font-size="23" >Exact neighbors</text><text x="723" y="472" class="body" font-size="19" >Keep the exact eligible results</text><text x="723" y="496" class="body" font-size="19" >as the reference set.</text></g>
+  <g class="green"><rect class="box" x="128" y="562" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="596" r="27"/><use xlink:href="#scale" transform="translate(157 579) scale(0.71)"/><text x="511" y="604" class="title" font-size="23" >Compare recall and search cost</text></g>
+  <g class="ink"><rect class="box" x="162" y="674" width="636" height="68" rx="34"/><circle class="well" cx="208" cy="708" r="27"/><use xlink:href="#bars" transform="translate(191 691) scale(0.71)"/><text x="511" y="716" class="main" font-size="24" >Inspect CLI JSON, browser tables and traces</text></g>
+</svg>

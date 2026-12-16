@@ -45,20 +45,7 @@ Int8 and one-bit figures describe raw values alone. No quantization or reranking
 | `requirements.txt` | Documents the standard-library-only runtime. |
 | `.gitignore` | Excludes Python caches, local environments and generated data/reports. |
 
-```mermaid
-flowchart LR
-    V[Seeded vectors] --> I[Layered graph insertion]
-    Q[Identical query vectors] --> G[Greedy upper-layer descent]
-    I --> G
-    G --> H[Layer 0 candidate heap]
-    F[Live eligible labels] --> H
-    Q --> E[Exact eligible scan]
-    F --> E
-    H --> C[Recall and cost comparison]
-    E --> C
-    C --> P[CLI JSON and browser tables]
-    H --> T[Actual traversal trace]
-```
+![A filtered graph search and an exact scan use identical queries and eligible labels to compare recall and cost.](docs/architecture.svg)
 
 ## References
 

@@ -2,7 +2,7 @@
 
 Build and inspect a small hierarchical navigable small-world graph, then measure its approximate nearest-neighbor results against an exact scan over the same live, eligible vectors. It exposes the work/recall tradeoff instead of assuming that a larger search budget is always worth its cost.
 
-The implementation uses actual graph insertion and heap-based traversal. Random maximum levels form nested layers, upper-layer search moves greedily, and layer 0 retains up to `ef_search` candidates. Construction searches for neighbors with `ef_construction`, selects diverse connections, and prunes adjacency lists to a connection budget (`M` above the base layer, up to `2M` on layer 0). The new node initially selects at most `M` neighbors per layer. Pruning can leave directed connections; this educational graph does not promise that every node is reachable at every setting.
+The implementation uses actual graph insertion and heap-based traversal. Random maximum levels form nested layers, upper-layer search moves greedily, and layer 0 retains up to `ef_search` candidates. Construction searches for neighbors with `ef_construction`, selects diverse connections, and prunes adjacency lists to a connection budget ($`M`$ above the base layer, up to $`2M`$ on layer 0). The new node initially selects at most $`M`$ neighbors per layer. Pruning can leave directed connections; this educational graph does not promise that every node is reachable at every setting.
 
 ## Run
 
@@ -19,7 +19,7 @@ Open <http://127.0.0.1:8907/>. The server binds only to loopback. Change tenant,
 
 ## What to compare
 
-- `k=5` is the requested result count; `ef_search` is the candidate budget. The report sweeps 5, 10, 30 and 80.
+- $`k = 5`$ is the requested result count; `ef_search` is the candidate budget. The report sweeps 5, 10, 30 and 80.
 - Recall@5 is overlap with the exact nearest live eligible labels, divided by the exact result count (up to five). Empty ground truth is treated as recall 1. Ties are resolved by label.
 - `allow` traverses through ineligible and deleted nodes, but only eligible live nodes enter the result heap. This prevents the filter itself from cutting traversal paths; graph pruning and finite search breadth can still miss results.
 - `post` finds the first five live unfiltered candidates and then applies the tenant filter. It intentionally demonstrates underfilling even when more eligible documents exist.
@@ -30,7 +30,7 @@ Timings are real measurements on the current host. The default uses 36 serial qu
 
 ## Capacity estimates and limits
 
-The report separates hypothetical packed float32 values (`N * dimensions * 4`) and uint32 directed adjacency identifiers (`link_count * 4`). Its two-index figure doubles only those components to illustrate rebuild coexistence. These are logical lower bounds, not measured resident memory: Python objects, dictionaries, sets, identifiers, metadata, temporary heaps, allocator overhead and build work consume additional memory.
+For $`N`$ vectors of dimension $`d`$ and $`L`$ directed links, packed float32 values occupy $`4Nd`$ bytes and uint32 adjacency identifiers occupy $`4L`$ bytes. During a rebuild, two such indexes require at least $`8(Nd + L)`$ bytes. These are logical lower bounds, not measured resident memory: Python objects, dictionaries, sets, identifiers, metadata, temporary heaps, allocator overhead and build work consume additional memory.
 
 Int8 and one-bit figures describe raw values alone. No quantization or reranking runs here; those estimates do not imply the entire index shrinks by the same ratio. Persistence, updates, slot reuse, filter-aware construction, production database integration, SSD indexes, sharding, embedding generation and native vectorized kernels are outside this project. Use a production engine for those workloads, and remeasure the whole retrieval path under realistic changes and concurrency.
 
